@@ -196,6 +196,12 @@ option(VELOX_ENABLE_FAISS "Build faiss vector search support" OFF)
 option(VELOX_ENABLE_PYTHON_CALL "Build the operator that runs Python functions" OFF)
 option(VELOX_ENABLE_TORCHWAVE "Build TorchWave experimental subsystem." OFF)
 option(VELOX_ENABLE_CXL "Build CXL experimental memory subsystem (Linux only)." OFF)
+set(
+  VELOX_CUDF_EXTENSIONS
+  ""
+  CACHE STRING
+  "Out-of-tree projects to build against Velox's cuDF integration, as <name>=<location>[|<subdir>] entries; see CMake/CudfExtensions.cmake."
+)
 
 # Explicitly force compilers to generate colored output. Compilers usually do
 # this by default if they detect the output is a terminal, but this assumption
@@ -1014,3 +1020,6 @@ if(ENABLE_ALL_WARNINGS)
 endif()
 
 add_subdirectory(velox)
+
+include(CudfExtensions)
+velox_add_cudf_extensions()
