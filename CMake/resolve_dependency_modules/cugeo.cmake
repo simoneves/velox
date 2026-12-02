@@ -16,8 +16,8 @@ include_guard(GLOBAL)
 
 # cuGeo's Velox adapter, built against Velox's cuDF integration.
 #
-# cuGeo commit 49926cdba from 2026-12-02 (branch simoneves/cugeo-presto-adapter-scope)
-set(VELOX_cugeo_COMMIT 49926cdba2333be4a822eaff0f92fd7e7c8c4a60)
+# cuGeo commit ca7bff4ed from 2026-12-02 (branch simoneves/cugeo-presto-adapter-scope)
+set(VELOX_cugeo_COMMIT ca7bff4ede9ea6dcc211f7f16e08790f33166186)
 # cuGeo is private on GitLab for now, so it is cloned over SSH with the caller's
 # SSH agent, on NVIDIA's network. When cuGeo is public on GitHub, replace this
 # URL with its https:// clone URL; nothing else here depends on SSH.
