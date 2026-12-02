@@ -42,14 +42,15 @@ set(
 )
 velox_resolve_dependency_url(kvikio)
 
-# cudf commit 037e12a from 2026-11-18 (release/26.12 branch)
+# cudf commit b2294b5 on simoneves/cudf-f859523-fixes: release v26.12.00
+# (f859523) with fixes
 set(VELOX_cudf_VERSION 26.12 CACHE STRING "cudf version")
-set(VELOX_cudf_COMMIT 037e12a7d232699d9bc9c7ff7030d0a83922baa3)
+set(VELOX_cudf_COMMIT b2294b584bf5eecd6b4d4001ba76d668a0242408)
 set(
   VELOX_cudf_BUILD_SHA256_CHECKSUM
-  71bcdce5debbb1c205750078e165aaf803c7a0a549b6326a4d9c5a55c944a03f
+  041a47f18b0b7b3317c391f8d39fe01b2e57333ccbcff345815d7154b089c717
 )
-set(VELOX_cudf_SOURCE_URL "https://github.com/rapidsai/cudf/archive/${VELOX_cudf_COMMIT}.tar.gz")
+set(VELOX_cudf_SOURCE_URL "https://github.com/simoneves/cudf/archive/${VELOX_cudf_COMMIT}.tar.gz")
 velox_resolve_dependency_url(cudf)
 
 # Probe for a system UCX, to pick the default for VELOX_ENABLE_UCX_EXCHANGE
