@@ -584,11 +584,6 @@ void unregisterCudf() {
   // CudfConfig::exchange was set when registerCudf() ran.
   ucx_exchange::unregisterUcxTransports();
 #endif
-  // Restore the prior resource, then reset the any_resource copies before the
-  // adaptors they were copied from, so that the wrapped upstream resources are
-  // released here.
-  restoreCudfResources();
-  releaseCudfResources();
   // Undo registerCudf()'s operator adapter registration.
   OperatorAdapterRegistry::getInstance().clear();
   exec::DriverFactory::adapters.erase(
@@ -599,8 +594,15 @@ void unregisterCudf() {
             return adapter.label == kCudfAdapterName;
           }),
       exec::DriverFactory::adapters.end());
-
+  // Unregister before releasing the resources: if restoring them throws, the
+  // pending cleanup makes registerCudf() fail until unregisterCudf() succeeds.
   isCudfRegistered = false;
+
+  // Restore the prior resource, then reset the any_resource copies before the
+  // adaptors they were copied from, so that the wrapped upstream resources are
+  // released here.
+  restoreCudfResources();
+  releaseCudfResources();
 }
 
 CudfConfig& CudfConfig::getInstance() {
