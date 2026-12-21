@@ -51,13 +51,67 @@ velox_link_libraries(
 velox_add_library(
   velox_paimon_binary_row
   PaimonBinaryRow.cpp
-  PaimonBucketFunction.cpp
   HEADERS
   PaimonBinaryRow.h
+  PaimonConstants.h
+)
+
+velox_link_libraries(
+  velox_paimon_binary_row
+  velox_paimon_split
+  velox_type
+  velox_common_base
+  velox_vector
+  velox_exception
+)
+
+velox_add_library(velox_paimon_commit_message PaimonCommitMessage.cpp HEADERS PaimonCommitMessage.h)
+
+velox_link_libraries(
+  velox_paimon_commit_message
+  velox_paimon_binary_row
+  velox_paimon_split
+  velox_exception
+)
+
+velox_add_library(
+  velox_paimon_bucket_function
+  PaimonBucketFunction.cpp
+  HEADERS
   PaimonBucketFunction.h
 )
 
-velox_link_libraries(velox_paimon_binary_row velox_core velox_vector velox_type fmt::fmt)
+velox_link_libraries(
+  velox_paimon_bucket_function
+  velox_paimon_binary_row
+  velox_hive_hash
+  velox_core
+  velox_vector
+  velox_exception
+)
+
+velox_add_library(
+  velox_paimon_partition_computer
+  PaimonPartitionComputer.cpp
+  PaimonPartitionPath.cpp
+  HEADERS
+  PaimonPartitionComputer.h
+  PaimonPartitionPath.h
+)
+
+velox_link_libraries(
+  velox_paimon_partition_computer
+  velox_paimon_binary_row
+  velox_functions_string
+  velox_vector
+  velox_type
+  velox_exception
+  fmt::fmt
+)
+
+velox_add_library(velox_paimon_special_fields PaimonSpecialFields.cpp HEADERS PaimonSpecialFields.h)
+
+velox_link_libraries(velox_paimon_special_fields velox_dwio_common velox_type velox_exception)
 
 velox_add_library(
   velox_paimon_merge_function
@@ -98,6 +152,7 @@ velox_link_libraries(
   velox_paimon_split
   velox_paimon_table_handle
   velox_hive_hash
+  velox_murmur3_hash32_base
   velox_memory
   velox_vector
   Boost::headers
@@ -125,7 +180,7 @@ velox_add_library(
 
 velox_link_libraries(
   velox_paimon_connector
-  velox_paimon_binary_row
+  velox_paimon_bucket_function
   velox_paimon_merge_function
   velox_paimon_split
   velox_paimon_table_handle
